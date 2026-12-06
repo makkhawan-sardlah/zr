@@ -22,6 +22,23 @@ int zr_malloc_zero(zr_zero_t **__restrict__ __zero) {
     return 0;
 }
 
+int zr_zero_add(zr_zero_t *__zero1,zr_zero_t *__zero2) {
+    zr_zero_t *__zero_n1 = __zero1;
+    zr_zero_t *__zero_n2 = __zero2;
+    for (size_t i = 0; i < 256; i++)
+    {
+        if (__zero1->__data == __zero2->__data)
+        {
+            __zero_n1->__freq += __zero_n2->__freq;
+            __zero_n1 = __zero_n1->__next;
+            __zero_n2 = __zero_n2->__next;
+            continue;
+        }
+        return 1;
+    }
+    return 0;
+}
+
 int zr_free_zero(zr_zero_t *__restrict__ __zero) {
     zr_zero_t *__restrict__ __zero_n = __zero;
     while (1)
@@ -66,4 +83,5 @@ int zr_printf_zero(zr_zero_t *__restrict__ __zero) {
     }
     printf("%llu\n",__all);
 }
+
 

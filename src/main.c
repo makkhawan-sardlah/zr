@@ -20,13 +20,13 @@ int main(int argc, char const *argv[])
     while (1)
     {
         size = fread(data,1,ZERO_SIZE_BUFFER,fp);
-        // if (zr_encoding_zero_count(zero_count->__zero,data,size)) {
-        //     return 1;
-        // }
-        if (zr_encoding_zero_count_multi(zero_count->__zero,data,size,4))
-        {
+        if (zr_encoding_zero_count(zero_count->__zero,data,size)) {
             return 1;
         }
+        // if (zr_encoding_zero_count_multi(zero_count->__zero,data,size,1))
+        // {
+        //     return 1;
+        // }
         if (size != ZERO_SIZE_BUFFER)
         {
             break;
