@@ -34,4 +34,5 @@ int zr_free_zero(zr_zero_t *__restrict__ __zero);
 int zr_malloc_zero_count(zr_zero_count_t **__restrict__ __zero_count);
 int zr_free_zero_count(zr_zero_count_t *__restrict__ __zero_count);
 int zr_encoding_zero_count(zr_zero_t *__restrict__ __zero, const unsigned char *__restrict__ __src, size_t __size);
+int zr_encoding_zero_count_multi(zr_zero_t *__restrict__ __zero, const unsigned char *__restrict__ __src, size_t __size, const unsigned int __threads);
 int zr_printf_zero(zr_zero_t *__restrict__ __zero);
