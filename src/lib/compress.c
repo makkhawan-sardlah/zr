@@ -3,6 +3,7 @@
 
 #include <pthread.h>
 
+#include <stdio.h>
 
 int zr_encoding_zero_count(zr_zero_t *__restrict__ __zero, const unsigned char *__restrict__ __src, size_t __size) {
     zr_zero_t *__restrict__ __zero_n = __zero;
@@ -41,7 +42,7 @@ typedef struct __zr_zero_count_multi_t
 void* __zr_encoding_zero_count_multi(void *arg) {
     __zr_zero_count_multi_t *__multi = (__zr_zero_count_multi_t*)arg;
     zr_zero_t *__restrict__ __zero_n = __multi->__zero;
-    for (size_t i = __multi->__id - 1; i < *__multi->__size; i = i + __multi->__threads)
+    for (size_t i = __multi->__id; i < *__multi->__size; i = i + __multi->__threads)
     {
         for (size_t z = 0; z < 256; z++)
         {
